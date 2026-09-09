@@ -1,0 +1,24 @@
+# 硬件特定配置（每台机器不同，不纳入版本管理）
+hardware-configuration.nix
+modules/boe120.bin
+modules/boe120.nix
+modules/boe120.nix.bak
+
+# Nix 构建产物
+result
+result-*
+
+# 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志和临时文件
+*.log
+tmp/
