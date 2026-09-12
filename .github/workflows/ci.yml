@@ -20,7 +20,7 @@ jobs:
 
       - name: Create placeholder hardware config
         run: |
-          cat > hardware-configuration.nix << 'EOF'
+          cat > hardware-configuration.nix << 'NIXEOF'
           # Placeholder for CI testing
           { config, lib, pkgs, modulesPath, ... }:
           {
@@ -31,7 +31,8 @@ jobs:
             swapDevices = [ ];
             nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
           }
-          EOF
+          NIXEOF
+          git add -f hardware-configuration.nix
 
       - name: Check flake
         run: nix flake check
@@ -64,7 +65,7 @@ jobs:
 
       - name: Create placeholder hardware config
         run: |
-          cat > hardware-configuration.nix << 'EOF'
+          cat > hardware-configuration.nix << 'NIXEOF'
           # Placeholder for CI testing
           { config, lib, pkgs, modulesPath, ... }:
           {
@@ -75,7 +76,8 @@ jobs:
             swapDevices = [ ];
             nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
           }
-          EOF
+          NIXEOF
+          git add -f hardware-configuration.nix
 
       - name: Test flake outputs
         run: |
@@ -85,7 +87,6 @@ jobs:
       - name: Test module imports
         run: |
           echo "=== Testing module imports ==="
-          # 测试每个模块文件是否能被正确解析
           for module in modules/*.nix; do
             if [ -f "$module" ]; then
               echo "Checking: $module"
@@ -96,7 +97,6 @@ jobs:
       - name: Test configuration evaluation
         run: |
           echo "=== Testing configuration evaluation ==="
-          # 测试配置是否能被正确求值（不构建）
           nix eval .#nixosConfigurations.nixos.config.system.build.toplevel \
             --apply 'x: builtins.tryEval (builtins.seq x "OK")' \
             --json 2>&1 || true
@@ -104,7 +104,6 @@ jobs:
       - name: Test package list
         run: |
           echo "=== Testing package list ==="
-          # 测试 packages.nix 中的包是否存在
           nix eval .#nixosConfigurations.nixos.config.environment.systemPackages \
             --apply 'x: builtins.length x' \
             --json 2>&1 || true
@@ -123,7 +122,7 @@ jobs:
 
       - name: Create placeholder hardware config
         run: |
-          cat > hardware-configuration.nix << 'EOF'
+          cat > hardware-configuration.nix << 'NIXEOF'
           # Placeholder for CI testing
           { config, lib, pkgs, modulesPath, ... }:
           {
@@ -134,11 +133,11 @@ jobs:
             swapDevices = [ ];
             nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
           }
-          EOF
+          NIXEOF
+          git add -f hardware-configuration.nix
 
       - name: Build system (dry run)
         run: |
           echo "=== Dry build test ==="
-          # 只检查配置是否能解析，不实际构建
           nix build .#nixosConfigurations.nixos.config.system.build.toplevel \
             --dry-run 2>&1 | head -20 || true
