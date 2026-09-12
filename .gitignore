@@ -3,6 +3,7 @@ hardware-configuration.nix
 modules/boe120.bin
 modules/boe120.nix
 modules/boe120.nix.bak
+local.nix
 
 # Nix 构建产物
 result

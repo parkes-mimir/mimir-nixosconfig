@@ -48,29 +48,26 @@ users.users.your-username = {
 
 同步修改 `modules/steam-font-fix.nix` 中的用户名。
 
-### 4. 显示器配置（可选）
+### 4. 本地配置（可选）
 
-如果你的显示器需要自定义 EDID（如高刷新率、高分辨率），参考 `modules/boe120.example.nix` 创建配置：
+创建 `local.nix` 添加硬件特定配置（此文件不会被 git 跟踪）：
 
-```nix
-# modules/your-monitor.nix
-{ config, pkgs, ... }:
-{
-  boot.kernelParams = [
-    "drm.edid_firmware=eDP-1:edid/your-monitor.bin"
-    "video=eDP-1:2560x1600@120"
-  ];
-
-  hardware.firmware = [
-    (pkgs.runCommand "your-monitor-edid" {} ''
-      mkdir -p $out/lib/firmware/edid
-      cp ${./your-monitor.bin} $out/lib/firmware/edid/your-monitor.bin
-    '')
-  ];
-}
+```bash
+cp local.nix.example local.nix
 ```
 
-然后在 `configuration.nix` 的 `imports` 中添加 `./modules/your-monitor.nix`。
+编辑 `local.nix`，取消注释显示器配置或添加其他本地设置：
+
+```nix
+{ config, pkgs, ... }:
+{
+  imports = [
+    ./modules/boe120.nix  # 取消注释以启用特定显示器配置
+  ];
+
+  # 在此添加你的本地配置
+}
+```
 
 ### 5. 应用配置
 
@@ -86,6 +83,7 @@ sudo nixos-rebuild switch --flake .#nixos
 ├── flake.nix                  # Flake 定义（输入源、内核、外部包）
 ├── flake.lock                 # 依赖锁定文件
 ├── hardware-configuration.nix # 硬件配置（需自行生成）
+├── local.nix.example          # 本地配置模板
 └── modules/
     ├── bluetooth.nix          # 蓝牙配置
     ├── boe120.example.nix     # 显示器 EDID 配置示例

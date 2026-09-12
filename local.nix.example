@@ -1,0 +1,15 @@
+# 本地配置文件
+# 复制此文件为 local.nix 并根据需要修改
+# 此文件不会被 git 跟踪
+
+{ config, pkgs, ... }:
+{
+  imports = [
+    # 取消注释以启用特定显示器配置
+    # ./modules/boe120.nix
+  ];
+
+  # 在此添加你的本地配置
+  # 例如：
+  # boot.kernelParams = [ "video=eDP-1:2560x1600@120" ];
+}

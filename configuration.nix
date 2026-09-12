@@ -30,8 +30,7 @@
       ./modules/steam-font-fix.nix
       ./modules/users.nix
       ./modules/vm-network.nix
-
-    ];
+    ] ++ (if builtins.pathExists ./local.nix then [ ./local.nix ] else []);
 
     #boot.kernelPackages = pkgs.linuxPackages_zen;
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
