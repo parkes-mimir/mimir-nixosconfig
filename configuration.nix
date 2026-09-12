@@ -11,7 +11,6 @@
       ./hardware-configuration.nix
       ./modules/bluetooth.nix
       ./modules/boot.nix
-      ./modules/boe120.nix
       ./modules/cpu-tweaks.nix
       ./modules/docker.nix
       ./modules/fictx.nix

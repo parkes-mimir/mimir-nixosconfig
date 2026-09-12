@@ -48,7 +48,31 @@ users.users.your-username = {
 
 同步修改 `modules/steam-font-fix.nix` 中的用户名。
 
-### 4. 应用配置
+### 4. 显示器配置（可选）
+
+如果你的显示器需要自定义 EDID（如高刷新率、高分辨率），参考 `modules/boe120.example.nix` 创建配置：
+
+```nix
+# modules/your-monitor.nix
+{ config, pkgs, ... }:
+{
+  boot.kernelParams = [
+    "drm.edid_firmware=eDP-1:edid/your-monitor.bin"
+    "video=eDP-1:2560x1600@120"
+  ];
+
+  hardware.firmware = [
+    (pkgs.runCommand "your-monitor-edid" {} ''
+      mkdir -p $out/lib/firmware/edid
+      cp ${./your-monitor.bin} $out/lib/firmware/edid/your-monitor.bin
+    '')
+  ];
+}
+```
+
+然后在 `configuration.nix` 的 `imports` 中添加 `./modules/your-monitor.nix`。
+
+### 5. 应用配置
 
 ```bash
 sudo nixos-rebuild switch --flake .#nixos
@@ -64,6 +88,7 @@ sudo nixos-rebuild switch --flake .#nixos
 ├── hardware-configuration.nix # 硬件配置（需自行生成）
 └── modules/
     ├── bluetooth.nix          # 蓝牙配置
+    ├── boe120.example.nix     # 显示器 EDID 配置示例
     ├── boot.nix               # 引导加载器（GRUB）
     ├── cpu-tweaks.nix         # CPU 优化（AMD 虚拟化）
     ├── docker.nix             # Docker 容器
