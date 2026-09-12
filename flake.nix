@@ -4,8 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cachyos = {
-    url = "github:xddxdd/nix-cachyos-kernel";
-    inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:xddxdd/nix-cachyos-kernel";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     winapps = {
       url = "github:winapps-org/winapps";
@@ -17,16 +17,21 @@
     };
   };
 
-  outputs = { self, nixpkgs, winapps, cachyos, hermes-agent }@inputs:
-  {
+  outputs = {
+    self,
+    nixpkgs,
+    winapps,
+    cachyos,
+    hermes-agent,
+  } @ inputs: {
     nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs winapps; };
+      specialArgs = {inherit inputs winapps;};
       modules = [
         ./configuration.nix
 
         # 这是一个新加的模块，功能就是安装 winapps
-        ({ pkgs, ... }: {
+        ({pkgs, ...}: {
           nixpkgs.overlays = [
             cachyos.overlays.default
           ];

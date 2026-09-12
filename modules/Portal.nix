@@ -1,8 +1,11 @@
 # ========== XDG Desktop Portal (桌面门户) ==========
 # 作用：提供文件选择、截图、录屏、密码访问等"沙盒跨进程"接口。
 # 必需性：这是 Flatpak 应用正常工作的基础设施。
-{ config, pkgs, ... }:
 {
+  config,
+  pkgs,
+  ...
+}: {
   xdg.portal = {
     enable = true;
 

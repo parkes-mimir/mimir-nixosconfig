@@ -5,9 +5,11 @@
 # 1. 从 Windows 系统提取：使用 CRU (Custom Resolution Utility)
 # 2. 从 Linux 系统提取：cat /sys/class/drm/card*-edid > your-monitor.bin
 # 3. 在线生成：https://www.monitortests.com/edid.php
-
-{ config, pkgs, ... }:
 {
+  config,
+  pkgs,
+  ...
+}: {
   boot.kernelParams = [
     # AMD GPU 用户可添加：
     # "amdgpu.dc=1"

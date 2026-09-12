@@ -1,5 +1,4 @@
-{ config, ... }:
-{
+{config, ...}: {
   # ========== 音频服务 ==========
   # 禁用旧版 PulseAudio 服务（与 PipeWire 冲突）
   services.pulseaudio.enable = false;

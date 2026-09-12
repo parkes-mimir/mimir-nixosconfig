@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
 {
+  config,
+  pkgs,
+  ...
+}: {
   # ========== 密钥 ==========
   services.pcscd.enable = true;
 
@@ -10,7 +13,7 @@
   programs.steam = {
     enable = true;
     # 可选：如果玩 Windows 游戏，可以开启 Proton
-    extraCompatPackages = with pkgs; [ proton-ge-bin ];
+    extraCompatPackages = with pkgs; [proton-ge-bin];
   };
 
   # ========== 虚拟化 ==========

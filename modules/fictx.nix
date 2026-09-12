@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
 {
+  config,
+  pkgs,
+  ...
+}: {
   # ========== 输入法配置 ==========
   i18n.inputMethod = {
     enable = true;

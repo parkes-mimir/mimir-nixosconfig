@@ -1,9 +1,7 @@
-{ config, ... }:
-let
+{config, ...}: let
   username = "mimir";
   homeDir = "/home/${username}";
-in
-{
+in {
   # ========== Steam 字体修复 ==========
   # 1. 创建用户目录结构
   systemd.tmpfiles.rules = [
@@ -14,6 +12,6 @@ in
   fileSystems."${homeDir}/.local/share/fonts" = {
     device = "/run/current-system/sw/share/X11/fonts";
     fsType = "none";
-    options = [ "bind" ];
+    options = ["bind"];
   };
 }

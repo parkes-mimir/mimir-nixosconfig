@@ -1,5 +1,4 @@
-{ config, ... }:
-{
+{config, ...}: {
   # ========== 系统性能优化 ==========
 
   # 启用大页内存 (Huge Pages)
@@ -16,7 +15,7 @@
   # 用 CPU 压缩内存当 Swap 用，比硬盘 Swap 快得多，防止内存爆满卡死
   # 注意：如果同时启用 HugePages，需确保预留内存 + zram 不超过物理内存
   zramSwap = {
-    enable = true;       # 开启 zram
-    memoryPercent = 50;  # 使用 50% 的内存作为压缩交换空间
+    enable = true; # 开启 zram
+    memoryPercent = 50; # 使用 50% 的内存作为压缩交换空间
   };
 }

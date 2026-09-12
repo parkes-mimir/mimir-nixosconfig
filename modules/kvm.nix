@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
 {
+  config,
+  pkgs,
+  ...
+}: {
   # ========== 虚拟化核心服务 (KVM/QEMU) ==========
 
   # 启用 libvirtd 服务 (管理虚拟机的后台守护进程)
@@ -14,7 +17,7 @@
       # 安装 vhost-user 后端程序 (用于提升虚拟机 IO 性能)
       vhostUserPackages = with pkgs; [
         virtiofsd # 共享文件系统支持 (让虚拟机读写宿主机文件更快)
-        spice     # 远程显示协议支持 (让虚拟机画面更流畅)
+        spice # 远程显示协议支持 (让虚拟机画面更流畅)
       ];
     };
   };

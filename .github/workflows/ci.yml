@@ -18,6 +18,21 @@ jobs:
         with:
           nix_path: nixpkgs=channel:nixos-unstable
 
+      - name: Create placeholder hardware config
+        run: |
+          cat > hardware-configuration.nix << 'EOF'
+          # Placeholder for CI testing
+          { config, lib, pkgs, modulesPath, ... }:
+          {
+            imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+            boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" ];
+            boot.kernelModules = [ "kvm-amd" ];
+            fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
+            swapDevices = [ ];
+            nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+          }
+          EOF
+
       - name: Check flake
         run: nix flake check
 
@@ -46,6 +61,21 @@ jobs:
         uses: cachix/install-nix-action@v27
         with:
           nix_path: nixpkgs=channel:nixos-unstable
+
+      - name: Create placeholder hardware config
+        run: |
+          cat > hardware-configuration.nix << 'EOF'
+          # Placeholder for CI testing
+          { config, lib, pkgs, modulesPath, ... }:
+          {
+            imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+            boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" ];
+            boot.kernelModules = [ "kvm-amd" ];
+            fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
+            swapDevices = [ ];
+            nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+          }
+          EOF
 
       - name: Test flake outputs
         run: |
@@ -90,6 +120,21 @@ jobs:
         uses: cachix/install-nix-action@v27
         with:
           nix_path: nixpkgs=channel:nixos-unstable
+
+      - name: Create placeholder hardware config
+        run: |
+          cat > hardware-configuration.nix << 'EOF'
+          # Placeholder for CI testing
+          { config, lib, pkgs, modulesPath, ... }:
+          {
+            imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+            boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" ];
+            boot.kernelModules = [ "kvm-amd" ];
+            fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
+            swapDevices = [ ];
+            nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+          }
+          EOF
 
       - name: Build system (dry run)
         run: |
